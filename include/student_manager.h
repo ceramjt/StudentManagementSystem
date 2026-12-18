@@ -1,20 +1,18 @@
 #pragma once
+#include <iostream>
 #include <string>
 #include <vector>
 
+#include "./include/input_validator.h"
+#include "./include/logger.h"
 #include "student.h"
 
-enum class OperationResult {
-    Success = 0,
-    NotFound,
-    DuplicateId,
-    InvalidData
-};
+enum class OperationResult { Success = 0, NotFound, DuplicateId, InvalidData };
 
 class StudentManager {
 public:
     StudentManager();
-    ~StudentManager();
+    ~StudentManager() = default;
     int getStudentCount();
     OperationResult addStudent(const Student& student);
     OperationResult removeStudent(const std::string& id);
@@ -26,6 +24,9 @@ public:
     std::vector<Student> findByScore(const int age_low, const int age_high);
     std::vector<Student> getAllStudents();
     void getStatistics();
+
 private:
+    std::string tag_;
     std::vector<Student> students_;
+    Logger studen_manager_log_;
 };

@@ -1,11 +1,7 @@
 #pragma once
 #include <string>
 
-enum class ClassType {
-    ClassA,
-    ClassB,
-    ClassC
-};
+enum class ClassType { ClassA, ClassB, ClassC };
 
 class Student {
 public:
@@ -22,7 +18,6 @@ public:
     void setScore(double score);
     void setName(std::string name);
     void setClass(enum ClassType class_type);
-     
 
 private:
     int age_;

@@ -1,9 +1,16 @@
-#pragma
+#pragma once
+#include <iostream>
+
+#include "student_manager.h"
 
 class Menu {
 public:
     void run();
+
 private:
+    int number_choice = -1;
+    StudentManager student_manager_;
+
     void showMainMenu();
     void handleAdd();
     void handleDelete();

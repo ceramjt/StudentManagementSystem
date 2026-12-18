@@ -3,21 +3,11 @@
 #include <vector>
 
 #include "student.h"
-
-enum class OperationResult {
-    Success = 0,
-    NotFound,
-    DuplicateId,
-    InvalidData
-};
+#include "student_manager.h"
 
 class FileManage {
 public:
-    OperationResult loadFromeFile(
-        const std::string& file_path,
-        std::vector<Student>& students);
-    
-    OperationResult saveToFile(
-        const std::string& file_path,
-        const std::vector<Student>& students);
+    OperationResult loadFromeFile(const std::string& file_path, std::vector<Student>& students);
+
+    OperationResult saveToFile(const std::string& file_path, const std::vector<Student>& students);
 };
