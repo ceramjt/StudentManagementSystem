@@ -2,7 +2,17 @@
 #include <iostream>
 #include <string>
 
+#include "enum_convert.h"
+
 enum class LogLevel { Info, Warning, Error };
+
+template <>
+class EnumConvert<LogLevel> {
+public:
+    static std::string toString(LogLevel value);
+
+    static std::optional<LogLevel> fromString(const std::string& value);
+};
 
 class Logger {
 public:

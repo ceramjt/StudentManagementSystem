@@ -8,7 +8,7 @@ public:
     void run();
 
 private:
-    int number_choice = -1;
+    int number_choice_ = -1;
     StudentManager student_manager_;
 
     void showMainMenu();

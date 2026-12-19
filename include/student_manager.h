@@ -1,10 +1,11 @@
 #pragma once
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 
-#include "./include/input_validator.h"
-#include "./include/logger.h"
+#include "../include/input_validator.h"
+#include "../include/logger.h"
 #include "student.h"
 
 enum class OperationResult { Success = 0, NotFound, DuplicateId, InvalidData };
@@ -28,5 +29,5 @@ public:
 private:
     std::string tag_;
     std::vector<Student> students_;
-    Logger studen_manager_log_;
+    Logger student_manager_log_;
 };

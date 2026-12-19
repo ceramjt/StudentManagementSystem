@@ -1,11 +1,20 @@
 #pragma once
 #include <string>
 
+#include "enum_convert.h"
+
 enum class ClassType { ClassA, ClassB, ClassC };
+
+template <>
+class EnumConvert<ClassType> {
+public:
+    static std::string toString(ClassType value);
+    static std::optional<ClassType> fromString(const std::string& value);
+};
 
 class Student {
 public:
-    Student(int age, double score, std::string id, std::string name);
+    Student(int age, double score, std::string id, std::string name, enum ClassType value);
     ~Student();
 
     int getAge() const;

@@ -1,4 +1,4 @@
-#include "./include/input_validator.h"
+#include "../include/input_validator.h"
 
 #include <algorithm>
 #include <cctype>

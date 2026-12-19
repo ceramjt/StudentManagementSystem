@@ -1,9 +1,9 @@
-#include "./include/menu.h"
+#include "../include/menu.h"
 
 void Menu::run() {
     while (true) {
         showMainMenu();
-        switch (Menu::number_choice) {
+        switch (Menu::number_choice_) {
             case 1:
                 handleAdd();
                 break;
@@ -29,7 +29,8 @@ void Menu::run() {
             // case 9:
             //         handleSave();
             //         break;
-            // case 0:
+            case 0:
+                return;
             default:
                 break;
         }
@@ -52,8 +53,8 @@ void Menu::showMainMenu() {
         std::cout << "===================================" << std::endl;
         std::cout << "请输入操作编号: " << std::endl;
 
-        std::cin >> number_choice;
-        if (number_choice >= 0 && number_choice <= 9) {
+        std::cin >> number_choice_;
+        if (number_choice_ >= 0 && number_choice_ <= 9) {
             break;
         }
         std::cout << "请正确输入选项前对应的编号." << std::endl;
@@ -65,6 +66,7 @@ void Menu::handleAdd() {
     double score;
     std::string id;
     std::string name;
+    std::string value;
 
     std::cout << "请输入你想添加学生的学号: " << std::endl;
     std::cin >> id;
@@ -74,8 +76,12 @@ void Menu::handleAdd() {
     std::cin >> age;
     std::cout << "请输入你想添加学生的分数: " << std::endl;
     std::cin >> score;
+    std::cout << "请输入你想添加学生所在的班级:" << std::endl;
+    std::cin >> value;
 
-    Student student(age, score, id, name);
+    std::optional<ClassType> reslut_class_type = EnumConvert<ClassType>::fromString(value);
+
+    Student student(age, score, id, name, reslut_class_type.value());
     OperationResult result = student_manager_.addStudent(student);
 
     switch (result) {
@@ -100,31 +106,26 @@ void Menu::handleAdd() {
 void Menu::handleDelete() {
     std::cout << "请输入你想要删除学生的学号: " << std::endl;
     std::string id;
+
     while (true) {
         std::cin >> id;
+        OperationResult result = student_manager_.removeStudent(id);
+        switch (result) {
+            case OperationResult::Success:
+                std::cout << "删除成功 " << std::endl;
+                break;
 
-        if (InputValidator::isValidId(id)) {
-            break;
+            case OperationResult::InvalidData:
+                std::cout << "学生信息不合法,请重新输入 " << std::endl;
+                continue;
+
+            case OperationResult::NotFound:
+                std::cout << "学生信息未找到,请重新输入 " << std::endl;
+                continue;
+
+            default:
+                std::cout << "删除失败 " << std::endl;
+                break;
         }
-        std::cout << "输入的学号不合规,请重新输入正确的学号! " << std::endl;
-    }
-
-    OperationResult result = student_manager_.removeStudent(id);
-    switch (result) {
-        case OperationResult::Success:
-            std::cout << "删除成功 " << std::endl;
-            break;
-
-        case OperationResult::InvalidData:
-            std::cout << "学生信息不合法 " << std::endl;
-            break;
-
-        case OperationResult::NotFound:
-            std::cout << "学生信息未找到 " << std::endl;
-            break;
-
-        default:
-            std::cout << "添加失败 " << std::endl;
-            break;
     }
 }
